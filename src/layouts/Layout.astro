@@ -15,13 +15,24 @@ const {
 const themeCssVars = getThemeCssVars(config.theme);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://nicosautomobile.ch');
 
+const siteUrl = canonicalUrl.origin;
+const ogImage = `${siteUrl}/images/og-image.jpg`;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   "name": config.business.name,
-  "url": config.contact.mapEmbedUrl ? "https://nicosautomobile.ch" : canonicalUrl.origin,
+  "alternateName": "Nico's Automobile Richterswil",
+  "url": "https://nicosautomobile.ch",
   "telephone": config.contact.phoneRaw,
   "email": config.contact.email,
+  "foundingDate": String(config.business.foundedYear),
+  "description": config.business.description,
+  "image": ogImage,
+  "logo": `${siteUrl}/images/logo-nicos.png`,
+  "priceRange": "$$",
+  "currenciesAccepted": "CHF",
+  "paymentAccepted": "Cash, Credit Card, Debit Card, TWINT",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": config.contact.address.street,
@@ -30,26 +41,60 @@ const structuredData = {
     "addressRegion": config.contact.address.canton ?? "",
     "addressCountry": "CH"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.206,
+    "longitude": 8.6975
+  },
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 47.206, "longitude": 8.6975 },
+    "geoRadius": "20000"
+  },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
       "opens": "07:30",
+      "closes": "12:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "13:00",
       "closes": "17:15"
     },
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Friday"],
       "opens": "07:30",
+      "closes": "12:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Friday"],
+      "opens": "13:00",
       "closes": "16:30"
     }
   ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Werkstatt-Leistungen",
+    "itemListElement": config.services.map((s) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": s.name, "description": s.description }
+    }))
+  },
   "sameAs": [
     config.contact.social?.instagram,
     config.contact.social?.facebook,
   ].filter(Boolean),
-  "image": `${canonicalUrl.origin}/images/og-image.jpg`,
-  "description": config.business.description,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": String(config.testimonials.length),
+    "bestRating": "5"
+  }
 };
 ---
 
@@ -61,14 +106,30 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content={config.theme.colors.bg} />
+    <meta name="keywords" content="Autogarage Richterswil, Autowerkstatt Zürichsee, Autoreparatur Richterswil, KFZ Werkstatt, Nico's Automobile, Reifenwechsel, Service alle Marken, Porsche Service, Mercedes Service, Fahrzeugdiagnose, Klimaservice, Windschutzscheiben Reparatur" />
+    <meta name="author" content={config.business.name} />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="CH-ZH" />
+    <meta name="geo.placename" content={config.contact.address.city} />
+    <meta name="geo.position" content="47.206;8.6975" />
+    <meta name="ICBM" content="47.206, 8.6975" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${canonicalUrl.origin}/images/og-image.jpg`} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={config.business.locale} />
+    <meta property="og:site_name" content={config.business.name} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Canonical -->
     <link rel="canonical" href={canonicalUrl.href} />
