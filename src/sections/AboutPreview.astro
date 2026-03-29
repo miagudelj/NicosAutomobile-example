@@ -1,0 +1,115 @@
+---
+import config from '../config';
+const { about, business } = config;
+
+const titleParts = about.title.split('\n');
+---
+
+<section class="py-24 md:py-32 bg-[var(--color-bg-card)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+    <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <!-- ── Image column ── -->
+      <div class="reveal-left relative">
+
+        <!-- Decorative ring behind image (Karzone-style) -->
+        <div class="absolute pointer-events-none" style="
+          top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          width: 110%; height: 110%;
+          border-radius: 50%;
+          border: 1px solid rgba(201,168,76,0.12);
+          z-index: 0;
+        "></div>
+        <div class="absolute pointer-events-none" style="
+          top: 50%; left: 50%;
+          transform: translate(-50%, -50%);
+          width: 125%; height: 125%;
+          border-radius: 50%;
+          border: 1px solid rgba(201,168,76,0.05);
+          z-index: 0;
+        "></div>
+
+        <div class="about-image-frame relative z-10">
+          <div class="about-img w-full aspect-[4/3] overflow-hidden">
+            <img
+              src={about.image}
+              alt={business.name}
+              class="w-full h-full object-cover object-top transition-transform duration-700 ease-out hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+
+          {about.highlightBadge && (
+            <div class="absolute -bottom-5 -right-5 bg-[var(--color-primary)] text-[var(--color-bg)] p-5 z-10">
+              <div class="text-3xl font-heading font-bold leading-none">{about.highlightBadge.value}</div>
+              <div class="text-[10px] font-medium uppercase tracking-[0.2em] opacity-80 mt-1">{about.highlightBadge.label}</div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- ── Text column ── -->
+      <div class="reveal-right">
+
+        <!-- Label row -->
+        <div class="flex items-center gap-4 mb-4">
+          <span class="section-line"></span>
+          <span class="section-subtitle">{about.subtitle}</span>
+        </div>
+
+        <!-- Title -->
+        <h2 class="section-title font-heading text-4xl md:text-5xl font-bold uppercase leading-[0.92] mb-6">
+          {titleParts.map((part, i) => {
+            if (about.titleHighlight && part.includes(about.titleHighlight)) {
+              const idx = part.indexOf(about.titleHighlight);
+              return (
+                <>
+                  {i > 0 && <br/>}
+                  {part.substring(0, idx)}
+                  <span class="text-[var(--color-primary)]">{about.titleHighlight}</span>
+                  {part.substring(idx + about.titleHighlight.length)}
+                </>
+              );
+            }
+            return <>{i > 0 && <br/>}{part}</>;
+          })}
+        </h2>
+
+        <!-- Gold rule -->
+        <div class="h-px w-12 bg-[var(--color-primary)] opacity-65 mb-6"></div>
+
+        <!-- Paragraphs -->
+        {about.paragraphs.map((p) => (
+          <p class="text-[var(--color-text-muted)] leading-relaxed mb-4 text-sm">{p}</p>
+        ))}
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-8 pt-8 border-t border-[var(--color-primary)]/10">
+          {about.stats.map((stat) => (
+            <div>
+              <div class="text-2xl md:text-3xl font-heading font-bold text-[var(--color-primary)] leading-none">
+                {stat.value}
+              </div>
+              <div class="text-[10px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] mt-1.5">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-8">
+          <a href="/ueber-uns" class="btn-outline inline-flex items-center gap-2">
+            Mehr erfahren
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+import config from '../config';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+
+const { services, sections } = config;
+const s = sections.services;
+
+// Group services by category
+const categories = [...new Set(services.map(s => s.category).filter(Boolean))] as string[];
+const hasCategories = categories.length > 0;
+---
+
+<!-- Page Banner -->
+<section class="page-banner text-center">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <span class="section-subtitle block mb-4">{s.subtitle}</span>
+    <h1 class="section-title text-5xl md:text-6xl mb-4">
+      {s.titleHighlight ? (
+        <>
+          Was wir <span class="text-[var(--color-primary)]">{s.titleHighlight}</span> tun
+        </>
+      ) : (
+        s.title
+      )}
+    </h1>
+    <div class="brand-divider mb-6"></div>
+    {s.description && (
+      <p class="text-[var(--color-text-muted)] max-w-xl mx-auto text-lg">{s.description}</p>
+    )}
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-16 md:py-24 bg-[var(--color-bg)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    {hasCategories ? (
+      categories.map((category) => {
+        const categoryServices = services.filter(s => s.category === category);
+        return (
+          <div class="mb-16 last:mb-0">
+            <div class="reveal mb-8">
+              <h2 class="font-heading text-2xl font-semibold text-[var(--color-primary)] uppercase tracking-wider">{category}</h2>
+              <div class="w-12 h-0.5 bg-[var(--color-primary)]/30 mt-2"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+              {categoryServices.map((service) => (
+                <ServiceCard service={service} />
+              ))}
+            </div>
+          </div>
+        );
+      })
+    ) : (
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        {services.map((service) => (
+          <ServiceCard service={service} />
+        ))}
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,212 @@
+---
+import config from '../config';
+const { contact, hours, sections, services } = config;
+const sectionLabels = sections.contact;
+---
+
+<!-- Page Banner -->
+<section class="page-banner text-center">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <span class="section-subtitle block mb-4">{sectionLabels.subtitle}</span>
+    <h1 class="section-title text-5xl md:text-6xl mb-4">
+      {sectionLabels.titleHighlight
+        ? <>Kontaktieren Sie <span class="text-[var(--color-primary)]">{sectionLabels.titleHighlight}</span></>
+        : sectionLabels.title
+      }
+    </h1>
+    <div class="brand-divider mb-6"></div>
+  </div>
+</section>
+
+<!-- Contact Content -->
+<section class="py-16 md:py-24 bg-[var(--color-bg)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-16">
+      <!-- Left: Contact Info -->
+      <div class="reveal-left">
+        <h2 class="font-heading text-2xl font-semibold mb-8 text-[var(--color-text)]">So erreichen Sie uns</h2>
+
+        <div class="space-y-6">
+          <!-- Address -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-bg-card-alt2)] flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-medium mb-1 text-[var(--color-text)]">Adresse</h4>
+              <p class="text-[var(--color-text-muted)] text-sm">{contact.address.street}<br/>{contact.address.zip} {contact.address.city}</p>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-bg-card-alt2)] flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-medium mb-1 text-[var(--color-text)]">Telefon</h4>
+              <a href={`tel:${contact.phoneRaw}`} class="text-[var(--color-primary)] hover:text-[var(--color-primary-light)] transition-colors text-sm">
+                {contact.phone}
+              </a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-bg-card-alt2)] flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-medium mb-1 text-[var(--color-text)]">E-Mail</h4>
+              <a href={`mailto:${contact.email}`} class="text-[var(--color-primary)] hover:text-[var(--color-primary-light)] transition-colors text-sm">
+                {contact.email}
+              </a>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-bg-card-alt2)] flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-medium mb-1 text-[var(--color-text)]">&Ouml;ffnungszeiten</h4>
+              <div class="text-[var(--color-text-muted)] text-sm space-y-1">
+                {hours.regular.map((h) => (
+                  <p>{h.days}: {h.time}</p>
+                ))}
+                <p class="italic opacity-70">{hours.closedLabel}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        {(contact.social?.instagram || contact.social?.facebook) && (
+          <div class="mt-10 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-bg-card-alt2)] flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-medium mb-2 text-[var(--color-text)]">Social Media</h4>
+              <div class="flex gap-3">
+                {contact.social?.instagram && (
+                  <a
+                    href={contact.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--color-primary)]/20 text-[var(--color-text-muted)] text-sm hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300 rounded-lg"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    Instagram
+                  </a>
+                )}
+                {contact.social?.facebook && (
+                  <a
+                    href={contact.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--color-primary)]/20 text-[var(--color-text-muted)] text-sm hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300 rounded-lg"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                    Facebook
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        <!-- Call CTA -->
+        <div class="mt-10 p-6 rounded-2xl bg-gradient-to-r from-[var(--color-primary)]/10 to-[var(--color-bg-card-alt2)]/50 border border-[var(--color-primary)]/20">
+          <p class="font-heading text-lg mb-3 text-[var(--color-text)]">Lieber pers&ouml;nlich?</p>
+          <p class="text-[var(--color-text-muted)] text-sm mb-4">Rufen Sie uns an &mdash; wir beraten Sie gerne.</p>
+          <a href={`tel:${contact.phoneRaw}`} class="btn-primary inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Jetzt anrufen
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Map + Contact Form -->
+      <div class="space-y-10">
+        <!-- Map -->
+        <div class="reveal-right">
+          {contact.mapEmbedUrl ? (
+            <iframe
+              src={contact.mapEmbedUrl}
+              class="w-full h-[300px] rounded-xl border-2 border-[var(--color-border)]"
+              style="border:0"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          ) : (
+            <div class="map-container w-full h-[300px] relative"
+              style="background: linear-gradient(135deg, var(--color-bg-card-alt), var(--color-border));">
+              <div class="absolute inset-0 flex items-center justify-center flex-col gap-4">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)] opacity-40">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span class="text-[var(--color-text-muted)] opacity-40 text-sm tracking-widest uppercase">Google Maps</span>
+                <span class="text-[var(--color-text-muted)] opacity-30 text-xs">{contact.address.street}, {contact.address.zip} {contact.address.city}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal-right">
+          <h3 class="font-heading text-xl font-semibold mb-6 text-[var(--color-text)]">Nachricht senden</h3>
+          <form action={`mailto:${contact.email}`} method="POST" enctype="text/plain" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" name="name" required class="form-input" placeholder="Ihr Name"/>
+              </div>
+              <div>
+                <label for="phone" class="form-label">Telefon</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="Ihre Telefonnummer"/>
+              </div>
+            </div>
+            <div>
+              <label for="email" class="form-label">E-Mail</label>
+              <input type="email" id="email" name="email" required class="form-input" placeholder="Ihre E-Mail-Adresse"/>
+            </div>
+            <div>
+              <label for="service" class="form-label">Anliegen</label>
+              <select id="service" name="service" class="form-input">
+                <option value="">Bitte w&auml;hlen...</option>
+                {services.map((s) => (
+                  <option value={s.id}>{s.name}</option>
+                ))}
+                <option value="other">Sonstiges</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="form-label">Nachricht</label>
+              <textarea id="message" name="message" rows="5" required class="form-input resize-none" placeholder="Wie k&ouml;nnen wir Ihnen helfen?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full text-center">Nachricht senden</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

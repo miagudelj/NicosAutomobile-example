@@ -1,0 +1,36 @@
+{
+  "name": "autogarage-example1",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run build:widgets && astro build",
+    "build:site": "astro build",
+    "build:widgets": "npm run build:widget:hours && npm run build:widget:services && npm run build:widget:contact-form",
+    "build:widget:hours": "cross-env WIDGET_NAME=hours vite build --config widget-build/vite.widget.config.ts",
+    "build:widget:services": "cross-env WIDGET_NAME=services vite build --config widget-build/vite.widget.config.ts",
+    "build:widget:contact-form": "cross-env WIDGET_NAME=contact-form vite build --config widget-build/vite.widget.config.ts",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.0",
+    "@astrojs/sitemap": "^3.3.1",
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^6.0.5",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.2.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "cross-env": "^10.1.0",
+    "terser": "^5.46.1"
+  }
+}

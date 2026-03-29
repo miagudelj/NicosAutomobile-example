@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavSection from '../sections/NavSection.astro';
+import AboutFull from '../sections/AboutFull.astro';
+import CTASection from '../sections/CTASection.astro';
+import FooterSection from '../sections/FooterSection.astro';
+import config from '../config';
+---
+
+<Layout
+  title={`\u00dcber uns | ${config.business.name}`}
+  description={`Lernen Sie ${config.business.name} kennen \u2013 Ihr Familienbetrieb in ${config.contact.address.city} seit ${config.business.generation ?? 'Jahren'}.`}
+>
+  <NavSection />
+  <main>
+    <AboutFull />
+    <CTASection />
+  </main>
+  <FooterSection />
+</Layout>

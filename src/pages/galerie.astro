@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavSection from '../sections/NavSection.astro';
+import GallerySection from '../sections/GallerySection.astro';
+import CTASection from '../sections/CTASection.astro';
+import FooterSection from '../sections/FooterSection.astro';
+import config from '../config';
+---
+
+<Layout
+  title={`Galerie | ${config.business.name}`}
+  description={`Einblicke in die Werkstatt von ${config.business.name} in ${config.contact.address.city}. Bilder von unserem Team, unserer Arbeit und unseren Räumlichkeiten.`}
+>
+  <NavSection />
+  <main>
+    <GallerySection />
+    <CTASection />
+  </main>
+  <FooterSection />
+</Layout>

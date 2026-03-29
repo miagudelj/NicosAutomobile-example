@@ -1,0 +1,61 @@
+/* Hours Widget Default Styles — respects --na-* CSS variables */
+.na-hours {
+  font-family: var(--na-font-body, 'Inter', system-ui, sans-serif);
+  color: var(--na-text, #F5F0E8);
+  background: var(--na-bg-card, #1A1A1A);
+  border: 1px solid var(--na-border, rgba(201, 168, 76, 0.08));
+  border-radius: 16px;
+  padding: 24px 28px;
+  max-width: 400px;
+}
+
+.na-hours__title {
+  font-family: var(--na-font-heading, 'Oswald', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--na-text, #F5F0E8);
+  margin: 0 0 16px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.na-hours__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.na-hours__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--na-border, rgba(201, 168, 76, 0.08));
+  font-size: 0.9rem;
+}
+
+.na-hours__item:last-child {
+  border-bottom: none;
+}
+
+.na-hours__days {
+  color: var(--na-text-muted, #9A9688);
+}
+
+.na-hours__time {
+  color: var(--na-primary, #C9A84C);
+  font-weight: 500;
+}
+
+.na-hours__item--closed .na-hours__days {
+  color: var(--na-text-muted, #9A9688);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.na-hours__note {
+  margin: 12px 0 0 0;
+  font-size: 0.8rem;
+  color: var(--na-text-muted, #9A9688);
+  font-style: italic;
+}

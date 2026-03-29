@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicosautomobile.ch/sitemap-index.xml

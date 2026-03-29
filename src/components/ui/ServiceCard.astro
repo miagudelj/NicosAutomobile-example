@@ -1,0 +1,29 @@
+---
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  service: {
+    id: string;
+    name: string;
+    description: string;
+    icon?: string;
+    category?: string;
+  };
+  showDescription?: boolean;
+  class?: string;
+}
+
+const { service, showDescription = true } = Astro.props;
+const extraClass = Astro.props.class ?? '';
+---
+
+<div class={`service-card rounded-2xl p-8 reveal ${extraClass}`}>
+  <ServiceIcon icon={service.icon ?? 'wrench'} />
+  {service.category && (
+    <span class="text-xs text-[var(--color-primary)] uppercase tracking-widest font-medium mb-2 block opacity-70">{service.category}</span>
+  )}
+  <h3 class="font-heading text-xl font-semibold mb-2 text-[var(--color-text)]">{service.name}</h3>
+  {showDescription && (
+    <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">{service.description}</p>
+  )}
+</div>

@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavSection from '../sections/NavSection.astro';
+import ContactSection from '../sections/ContactSection.astro';
+import FooterSection from '../sections/FooterSection.astro';
+import config from '../config';
+---
+
+<Layout
+  title={`Kontakt | ${config.business.name}`}
+  description={`Kontaktieren Sie ${config.business.name} in ${config.contact.address.city}. Telefon: ${config.contact.phone}, E-Mail: ${config.contact.email}.`}
+>
+  <NavSection />
+  <main>
+    <ContactSection />
+  </main>
+  <FooterSection />
+</Layout>

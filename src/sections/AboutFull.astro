@@ -1,0 +1,317 @@
+---
+import config from '../config';
+const { about, business, contact } = config;
+---
+
+<!-- ══════════════════════════════════════════════════
+     HERO — Asymmetric split with overlapping year badge
+════════════════════════════════════════════════════ -->
+<section class="relative min-h-[85vh] flex items-center overflow-hidden bg-[var(--color-bg)]">
+
+  <!-- Background ambient glow -->
+  <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--color-primary)]/[0.03] rounded-full blur-[160px] pointer-events-none"></div>
+
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 pt-32 pb-20">
+    <div class="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-6 items-center">
+
+      <!-- Left: Text content -->
+      <div class="reveal-left">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="section-line"></span>
+          <span class="section-subtitle">{about.subtitle}</span>
+        </div>
+
+        <h1 class="font-heading font-bold uppercase leading-[0.88] tracking-tight text-[var(--color-text)] mb-8"
+            style="font-size: clamp(3rem, 7vw, 5.5rem);">
+          Unsere<br/>
+          <span class="text-[var(--color-primary)]">Geschichte</span>
+        </h1>
+
+        <div class="h-px w-16 bg-gradient-to-r from-[var(--color-primary)] to-transparent mb-8"></div>
+
+        <p class="text-[var(--color-text-muted)] leading-relaxed text-base max-w-md mb-10">
+          {about.paragraphs[0]}
+        </p>
+
+        <!-- Compact stats inline -->
+        <div class="flex gap-8">
+          {about.stats.map((stat) => (
+            <div>
+              <div class="font-heading text-2xl font-bold text-[var(--color-primary)] leading-none">{stat.value}</div>
+              <div class="text-[9px] uppercase tracking-[0.25em] text-[var(--color-text-muted)] mt-1.5">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Image composition -->
+      <div class="reveal-right relative">
+        <!-- Main image -->
+        <div class="relative overflow-hidden aspect-[4/5] max-h-[600px]">
+          <img
+            src={about.image}
+            alt={business.name}
+            class="w-full h-full object-cover object-top"
+            loading="eager"
+          />
+          <!-- Gradient overlays -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-transparent to-transparent opacity-60"></div>
+          <div class="absolute inset-0 bg-gradient-to-l from-transparent to-[var(--color-bg)]/30 hidden lg:block"></div>
+
+          <!-- Gold frame accent — top-left corner -->
+          <div class="absolute top-0 left-0 w-24 h-24 border-l-2 border-t-2 border-[var(--color-primary)]/30 pointer-events-none"></div>
+          <!-- Gold frame accent — bottom-right corner -->
+          <div class="absolute bottom-0 right-0 w-24 h-24 border-r-2 border-b-2 border-[var(--color-primary)]/30 pointer-events-none"></div>
+        </div>
+
+        <!-- Overlapping year badge -->
+        <div class="absolute -bottom-6 -left-6 lg:-left-12 bg-[var(--color-bg-card)] border border-[var(--color-primary)]/20 px-8 py-6 z-10">
+          <div class="text-[10px] text-[var(--color-primary)] uppercase tracking-[0.3em] mb-1">Gegründet</div>
+          <div class="font-heading text-5xl font-bold text-[var(--color-text)] leading-none">{business.foundedYear}</div>
+          <div class="h-px w-full bg-[var(--color-primary)]/30 mt-3"></div>
+          <div class="text-[9px] uppercase tracking-[0.2em] text-[var(--color-text-muted)] mt-2">{business.generation}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom hairline -->
+  <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--color-primary)]/20 to-transparent"></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     PHILOSOPHY — Editorial text with vertical accent
+════════════════════════════════════════════════════ -->
+<section class="py-24 md:py-32 bg-[var(--color-bg-soft)] overflow-hidden relative">
+
+  <!-- Decorative vertical gold line -->
+  <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-[var(--color-primary)]/15 to-transparent hidden lg:block pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-8">
+    <div class="grid md:grid-cols-2 gap-16 md:gap-20 items-start">
+
+      <!-- Left column -->
+      <div class="reveal">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="section-line"></span>
+          <span class="section-subtitle">Unsere Philosophie</span>
+        </div>
+
+        <h2 class="font-heading text-3xl md:text-4xl font-bold uppercase leading-[0.92] text-[var(--color-text)] mb-8">
+          Qualität aus<br/>
+          <span class="text-[var(--color-primary)]">Überzeugung</span>
+        </h2>
+
+        <div class="h-px w-12 bg-[var(--color-primary)] opacity-60 mb-8"></div>
+
+        <p class="text-[var(--color-text-muted)] leading-loose text-[0.92rem]">
+          {about.paragraphs[1]}
+        </p>
+      </div>
+
+      <!-- Right column — pull quote -->
+      <div class="reveal relative flex items-center">
+        <div class="border-l-2 border-[var(--color-primary)]/40 pl-8 py-4">
+          <div class="text-[var(--color-primary)] font-heading text-5xl leading-none opacity-25 mb-4">&ldquo;</div>
+          <p class="font-heading text-xl md:text-2xl font-medium uppercase tracking-wide text-[var(--color-text)] leading-snug mb-6">
+            Jedes Auto behandeln wir, als wäre es unser eigenes.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="h-px w-8 bg-[var(--color-primary)] opacity-60"></div>
+            <span class="text-[10px] text-[var(--color-primary)] uppercase tracking-[0.3em]">{business.name}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     BENTO STATS — Asymmetric grid of key figures
+════════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden">
+  <!-- Top hairline -->
+  <div class="h-px bg-gradient-to-r from-transparent via-[var(--color-primary)]/25 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 py-20 md:py-24 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--color-primary)]/[0.08]">
+
+      <!-- Stat 1 — Featured (large) -->
+      <div class="bg-[var(--color-bg)] p-8 md:p-10 group hover:bg-[var(--color-bg-card)] transition-colors duration-500 col-span-2 md:col-span-1">
+        <div class="font-heading text-6xl md:text-7xl font-bold text-[var(--color-primary)] leading-none group-hover:scale-105 transition-transform duration-500 origin-left">20+</div>
+        <div class="h-px w-0 bg-[var(--color-primary)] mt-4 mb-3 group-hover:w-10 transition-all duration-500"></div>
+        <div class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-muted)]">Jahre Erfahrung</div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="bg-[var(--color-bg)] p-8 md:p-10 group hover:bg-[var(--color-bg-card)] transition-colors duration-500">
+        <div class="font-heading text-6xl md:text-7xl font-bold text-[var(--color-primary)] leading-none group-hover:scale-105 transition-transform duration-500 origin-left">2.</div>
+        <div class="h-px w-0 bg-[var(--color-primary)] mt-4 mb-3 group-hover:w-10 transition-all duration-500"></div>
+        <div class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-muted)]">Generation</div>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="bg-[var(--color-bg)] p-8 md:p-10 group hover:bg-[var(--color-bg-card)] transition-colors duration-500">
+        <div class="font-heading text-5xl md:text-6xl font-bold text-[var(--color-primary)] leading-none group-hover:scale-105 transition-transform duration-500 origin-left">Alle</div>
+        <div class="h-px w-0 bg-[var(--color-primary)] mt-4 mb-3 group-hover:w-10 transition-all duration-500"></div>
+        <div class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-muted)]">Marken willkommen</div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="bg-[var(--color-bg)] p-8 md:p-10 group hover:bg-[var(--color-bg-card)] transition-colors duration-500">
+        <div class="font-heading text-5xl md:text-6xl font-bold text-[var(--color-primary)] leading-none group-hover:scale-105 transition-transform duration-500 origin-left">100%</div>
+        <div class="h-px w-0 bg-[var(--color-primary)] mt-4 mb-3 group-hover:w-10 transition-all duration-500"></div>
+        <div class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-muted)]">Engagement</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom hairline -->
+  <div class="h-px bg-gradient-to-r from-transparent via-[var(--color-primary)]/25 to-transparent"></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     WORKSHOP IMAGE — Full-bleed cinematic break
+════════════════════════════════════════════════════ -->
+<section class="relative h-[50vh] overflow-hidden">
+  <img src="/images/workshop-3.jpg" alt="" class="w-full h-full object-cover object-center" loading="lazy" aria-hidden="true"/>
+  <div class="absolute inset-0 bg-[#0D0D0D]/55"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-[#0D0D0D]/70 via-transparent to-[#0D0D0D]/70"></div>
+
+  <!-- Corner brackets -->
+  <div class="corner-tl hidden md:block"></div>
+  <div class="corner-br hidden md:block"></div>
+
+  <!-- Centered workshop badge -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="text-center">
+      <div class="font-heading font-bold uppercase tracking-wider text-[var(--color-text)] leading-none mb-4"
+           style="font-size: clamp(2rem, 5vw, 4rem);">
+        Werkstatt mit <span class="text-[var(--color-primary)]">Herz</span>
+      </div>
+      <div class="h-px w-16 bg-[var(--color-primary)] mx-auto opacity-55 mb-4"></div>
+      <p class="text-[var(--color-text-muted)] text-sm tracking-widest uppercase">Richterswil am Zürichsee</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     VALUES — Staggered cards with feature highlight
+════════════════════════════════════════════════════ -->
+{about.values && about.values.length > 0 && (
+<section class="py-24 md:py-32 bg-[var(--color-bg)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+
+    <!-- Header -->
+    <div class="mb-16 reveal">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="section-line"></span>
+        <span class="section-subtitle">Wofür wir stehen</span>
+      </div>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase leading-[0.92]">
+        Unsere <span class="text-[var(--color-primary)]">DNA</span>
+      </h2>
+    </div>
+
+    <!-- Values — Asymmetric bento layout -->
+    <div class="grid md:grid-cols-3 gap-4 stagger-children">
+
+      <!-- Feature card (spans 2 rows) -->
+      <div class="reveal md:row-span-2 group relative overflow-hidden bg-[var(--color-bg-card)] border border-[var(--color-primary)]/[0.08] hover:border-[var(--color-primary)]/25 transition-all duration-500">
+        <div class="p-10 md:p-12 h-full flex flex-col justify-between relative z-10">
+          <!-- Large background number -->
+          <span class="absolute top-6 right-8 font-heading text-[8rem] font-bold text-[var(--color-primary)] opacity-[0.04] leading-none select-none group-hover:opacity-[0.08] transition-opacity duration-700">01</span>
+
+          <div>
+            <div class="h-px w-0 bg-[var(--color-primary)] mb-6 group-hover:w-12 transition-all duration-500"></div>
+            <h3 class="font-heading text-2xl md:text-3xl font-bold uppercase tracking-wide text-[var(--color-text)] mb-4 group-hover:text-[var(--color-primary)] transition-colors duration-300">
+              {about.values[0].title}
+            </h3>
+            <p class="text-[var(--color-text-muted)] text-sm leading-relaxed max-w-xs">
+              {about.values[0].description}
+            </p>
+          </div>
+
+          <div class="mt-10 flex items-center gap-3">
+            <div class="w-2 h-2 bg-[var(--color-primary)]/40 group-hover:bg-[var(--color-primary)] transition-colors duration-300"></div>
+            <span class="text-[9px] uppercase tracking-[0.3em] text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)]/70 transition-colors duration-300">Kernwert</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remaining value cards -->
+      {about.values.slice(1).map((value, i) => (
+        <div class="reveal group relative overflow-hidden bg-[var(--color-bg-card)] border border-[var(--color-primary)]/[0.08] hover:border-[var(--color-primary)]/25 transition-all duration-500">
+          <div class="p-8 md:p-10 relative z-10">
+            <!-- Background number -->
+            <span class="absolute top-4 right-6 font-heading text-6xl font-bold text-[var(--color-primary)] opacity-[0.04] leading-none select-none group-hover:opacity-[0.08] transition-opacity duration-700">
+              {String(i + 2).padStart(2, '0')}
+            </span>
+
+            <div class="h-px w-0 bg-[var(--color-primary)] mb-5 group-hover:w-10 transition-all duration-500"></div>
+            <h3 class="font-heading text-xl font-bold uppercase tracking-wide text-[var(--color-text)] mb-3 group-hover:text-[var(--color-primary)] transition-colors duration-300">
+              {value.title}
+            </h3>
+            <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">
+              {value.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 flex flex-col sm:flex-row items-center justify-between gap-6 reveal border-t border-[var(--color-primary)]/10 pt-12">
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.3em] text-[var(--color-primary)] mb-2">Bereit für Ihren Termin?</div>
+        <p class="text-[var(--color-text-muted)] text-sm">Kontaktieren Sie uns – wir freuen uns auf Sie.</p>
+      </div>
+      <div class="flex gap-4 flex-wrap items-center">
+        <a href="/kontakt" class="btn-primary">Termin anfragen</a>
+        <a href={`tel:${contact.phoneRaw}`} class="btn-outline flex items-center gap-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 11.91 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          {contact.phone}
+        </a>
+
+        <!-- Social links -->
+        {contact.social?.instagram && (
+          <a
+            href={contact.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-10 h-10 border border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        )}
+        {contact.social?.facebook && (
+          <a
+            href={contact.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            class="w-10 h-10 border border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        )}
+      </div>
+    </div>
+
+  </div>
+</section>
+)}

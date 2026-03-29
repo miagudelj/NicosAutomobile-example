@@ -1,0 +1,157 @@
+---
+import config from '../config';
+const { business, contact, services, nav, footer, hours } = config;
+---
+
+<footer class="bg-[var(--color-bg)] pt-16 pb-10 border-t border-[var(--color-primary)]/10">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+
+    <!-- ── Main grid ── -->
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+
+      <!-- Brand + Hours column -->
+      <div class="sm:col-span-2 md:col-span-1">
+        <span class="font-heading text-xl tracking-wide text-[var(--color-text)] font-semibold uppercase">
+          {business.name}
+        </span>
+        <div class="h-px w-8 bg-[var(--color-primary)] mt-3 mb-4 opacity-60"></div>
+        <p class="text-xs text-[var(--color-text-muted)] leading-relaxed mb-6">
+          {business.tagline}.
+        </p>
+
+        <!-- Öffnungszeiten -->
+        <h4 class="text-[10px] text-[var(--color-primary)] font-medium mb-4 uppercase tracking-[0.3em]">Öffnungszeiten</h4>
+        <div class="space-y-3">
+          {hours.regular.map((h) => (
+            <div class="text-xs">
+              <div class="text-[var(--color-text-muted-light)] mb-0.5">{h.days}</div>
+              <div class="text-[var(--color-text-muted)]">{h.time}</div>
+            </div>
+          ))}
+          <div class="text-xs">
+            <div class="text-[var(--color-text-muted-light)] mb-0.5">Samstag & Sonntag</div>
+            <div class="text-[var(--color-text-muted)] opacity-50">Geschlossen</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation column -->
+      <div>
+        <h4 class="text-[10px] text-[var(--color-primary)] font-medium mb-5 uppercase tracking-[0.3em]">Navigation</h4>
+        <ul class="space-y-2.5 text-xs">
+          {nav.links.map((link) => (
+            <li>
+              <a href={link.href} class="text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors duration-200">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Services column -->
+      <div>
+        <h4 class="text-[10px] text-[var(--color-primary)] font-medium mb-5 uppercase tracking-[0.3em]">Leistungen</h4>
+        <ul class="space-y-2.5 text-xs text-[var(--color-text-muted)]">
+          {services.slice(0, 5).map((service) => (
+            <li>{service.name}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div>
+        <h4 class="text-[10px] text-[var(--color-primary)] font-medium mb-5 uppercase tracking-[0.3em]">Kontakt</h4>
+        <ul class="space-y-2.5 text-xs text-[var(--color-text-muted)]">
+          <li>{contact.address.street}</li>
+          <li>{contact.address.zip} {contact.address.city}</li>
+          <li>
+            <a href={`tel:${contact.phoneRaw}`} class="hover:text-[var(--color-primary)] transition-colors duration-200">
+              {contact.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`} class="hover:text-[var(--color-primary)] transition-colors duration-200">
+              {contact.email}
+            </a>
+          </li>
+        </ul>
+
+        <!-- Social Media -->
+        {(contact.social?.instagram || contact.social?.facebook) && (
+          <div class="mt-6">
+            <h4 class="text-[10px] text-[var(--color-primary)] font-medium mb-4 uppercase tracking-[0.3em]">Folgen Sie uns</h4>
+            <div class="flex gap-3">
+              {contact.social?.instagram && (
+                <a
+                  href={contact.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  class="w-9 h-9 border border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </a>
+              )}
+              {contact.social?.facebook && (
+                <a
+                  href={contact.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  class="w-9 h-9 border border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/40 hover:text-[var(--color-primary)] transition-all duration-300"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+    </div>
+
+    <!-- ── Accent stripe ── -->
+    {footer.showAccentStripe && <div class="accent-stripe mb-8"></div>}
+
+    <!-- ── Bottom bar ── -->
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-[10px] text-white/30 tracking-wide">{footer.copyright}</p>
+
+      <!-- Social links -->
+      <div class="flex gap-3">
+        {contact.social?.instagram && (
+          <a
+            href={contact.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-8 h-8 border border-white/12 flex items-center justify-center text-white/40 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all duration-200"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        )}
+        {contact.social?.facebook && (
+          <a
+            href={contact.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            class="w-8 h-8 border border-white/12 flex items-center justify-center text-white/40 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all duration-200"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        )}
+      </div>
+    </div>
+
+  </div>
+</footer>

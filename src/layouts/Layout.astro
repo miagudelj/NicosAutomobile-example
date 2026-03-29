@@ -1,0 +1,248 @@
+---
+import '../styles/global.css';
+import config, { getThemeCssVars } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${config.business.name} | ${config.business.tagline}`,
+  description = config.business.description,
+} = Astro.props;
+
+const themeCssVars = getThemeCssVars(config.theme);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://nicosautomobile.ch');
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": config.business.name,
+  "url": config.contact.mapEmbedUrl ? "https://nicosautomobile.ch" : canonicalUrl.origin,
+  "telephone": config.contact.phoneRaw,
+  "email": config.contact.email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": config.contact.address.street,
+    "addressLocality": config.contact.address.city,
+    "postalCode": config.contact.address.zip,
+    "addressRegion": config.contact.address.canton ?? "",
+    "addressCountry": "CH"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "07:30",
+      "closes": "17:15"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Friday"],
+      "opens": "07:30",
+      "closes": "16:30"
+    }
+  ],
+  "sameAs": [
+    config.contact.social?.instagram,
+    config.contact.social?.facebook,
+  ].filter(Boolean),
+  "image": `${canonicalUrl.origin}/images/og-image.jpg`,
+  "description": config.business.description,
+};
+---
+
+<html lang={config.business.locale.split('-')[0]} style={themeCssVars}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={config.theme.colors.bg} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${canonicalUrl.origin}/images/og-image.jpg`} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={config.business.locale} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl.href} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Google Fonts -->
+    {config.theme.fonts.googleFontsUrl && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href={config.theme.fonts.googleFontsUrl} rel="stylesheet" />
+      </>
+    )}
+
+    <title>{title}</title>
+  </head>
+  <body>
+    {config.loader.enabled && (
+      <div class="loader-screen" id="loader">
+
+        <!-- V-Twin Kolben — bold, iconic -->
+        <svg class="engine-svg" viewBox="-20 -40 280 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Left piston + connecting rod (rotated -45°) -->
+          <g transform="rotate(-45, 120, 155)">
+            <!-- Connecting rod -->
+            <path d="M109 120 L104 58 L97 58 L97 52 L143 52 L143 58 L136 58 L131 120 L138 120 L138 126 L102 126 L102 120 Z" fill="#C9A84C" fill-opacity="0.6"/>
+            <!-- Small end bearing -->
+            <circle cx="120" cy="46" r="9" fill="#C9A84C" fill-opacity="0.5"/>
+            <circle cx="120" cy="46" r="5" fill="#0D0D0D"/>
+            <!-- Piston (animated) -->
+            <g class="v-piston-left">
+              <rect x="86" y="-8" width="68" height="55" rx="4" fill="#C9A84C" fill-opacity="0.88"/>
+              <!-- Ring grooves -->
+              <rect x="86" y="-2" width="68" height="4" rx="1" fill="#0D0D0D" fill-opacity="0.55"/>
+              <rect x="86" y="6" width="68" height="3.5" rx="1" fill="#0D0D0D" fill-opacity="0.45"/>
+              <rect x="86" y="13" width="68" height="3" rx="1" fill="#0D0D0D" fill-opacity="0.35"/>
+              <!-- Piston pin -->
+              <circle cx="120" cy="36" r="8" fill="#0D0D0D" fill-opacity="0.55"/>
+              <circle cx="120" cy="36" r="4.5" fill="#C9A84C" fill-opacity="0.4"/>
+            </g>
+          </g>
+          <!-- Right piston + connecting rod (rotated +45°) -->
+          <g transform="rotate(45, 120, 155)">
+            <path d="M109 120 L104 58 L97 58 L97 52 L143 52 L143 58 L136 58 L131 120 L138 120 L138 126 L102 126 L102 120 Z" fill="#C9A84C" fill-opacity="0.6"/>
+            <circle cx="120" cy="46" r="9" fill="#C9A84C" fill-opacity="0.5"/>
+            <circle cx="120" cy="46" r="5" fill="#0D0D0D"/>
+            <g class="v-piston-right">
+              <rect x="86" y="-8" width="68" height="55" rx="4" fill="#C9A84C" fill-opacity="0.88"/>
+              <rect x="86" y="-2" width="68" height="4" rx="1" fill="#0D0D0D" fill-opacity="0.55"/>
+              <rect x="86" y="6" width="68" height="3.5" rx="1" fill="#0D0D0D" fill-opacity="0.45"/>
+              <rect x="86" y="13" width="68" height="3" rx="1" fill="#0D0D0D" fill-opacity="0.35"/>
+              <circle cx="120" cy="36" r="8" fill="#0D0D0D" fill-opacity="0.55"/>
+              <circle cx="120" cy="36" r="4.5" fill="#C9A84C" fill-opacity="0.4"/>
+            </g>
+          </g>
+          <!-- Crankshaft bearing (on top, center) -->
+          <circle cx="120" cy="155" r="26" fill="#C9A84C" fill-opacity="0.8"/>
+          <circle cx="120" cy="155" r="18" fill="#0D0D0D"/>
+          <circle cx="120" cy="155" r="11" fill="#C9A84C" fill-opacity="0.55"/>
+          <circle cx="120" cy="155" r="5" fill="#0D0D0D"/>
+        </svg>
+
+        <!-- Brand name -->
+        <div class="loader-brand">
+          <div class="loader-text">{config.business.name}</div>
+          <div class="loader-subtext">wird geladen</div>
+        </div>
+        <!-- Gold hairline -->
+        <div class="loader-gold-line"></div>
+
+      </div>
+    )}
+
+    <slot />
+
+    <script is:inline>
+      // Ensure Porsche animation completes (min 2.8s) before hiding loader
+      const _loaderStart = Date.now();
+      const _loaderMin = 2000;
+      window.addEventListener('load', () => {
+        const elapsed = Date.now() - _loaderStart;
+        const delay = Math.max(0, _loaderMin - elapsed);
+        setTimeout(() => {
+          document.getElementById('loader')?.classList.add('hidden');
+          document.body.style.overflow = '';
+        }, delay);
+      });
+      document.body.style.overflow = 'hidden';
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+      // Gallery lazy fade-in — each image fades in individually with stagger
+      var galleryObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var siblings = el.parentElement ? el.parentElement.querySelectorAll('.gallery-lazy') : [];
+            var idx = Array.prototype.indexOf.call(siblings, el);
+            var delay = Math.min(idx * 120, 600);
+            setTimeout(function() { el.classList.add('gallery-visible'); }, delay);
+            galleryObs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.gallery-lazy').forEach(function(el) { galleryObs.observe(el); });
+
+      // Global image reveal — add lazy loading + fade to all images except nav logo
+      var imgObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('img-visible');
+            imgObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+      document.querySelectorAll('img').forEach(function(img) {
+        // Skip nav logo, loader, mobile menu, and eager-loaded images (hero)
+        if (img.closest('#main-nav') || img.closest('#loader') || img.closest('#mobile-menu')) return;
+        if (img.getAttribute('loading') !== 'eager') {
+          img.setAttribute('loading', 'lazy');
+        }
+        img.classList.add('img-reveal');
+        imgObs.observe(img);
+      });
+
+      const nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', () => {
+        if (nav) {
+          if (window.scrollY > 80) nav.classList.add('shadow-lg');
+          else nav.classList.remove('shadow-lg');
+        }
+        // Mobile: highlight only the service row closest to viewport center
+        if (window.innerWidth <= 768) {
+          var rows = document.querySelectorAll('.service-row');
+          if (rows.length === 0) return;
+          var center = window.innerHeight / 2;
+          var closest = null, closestDist = Infinity;
+          rows.forEach(function(r) {
+            var rect = r.getBoundingClientRect();
+            var mid = rect.top + rect.height / 2;
+            var dist = Math.abs(mid - center);
+            if (dist < closestDist) { closestDist = dist; closest = r; }
+          });
+          rows.forEach(function(r) { r.classList.remove('service-active'); });
+          if (closest && closestDist < window.innerHeight * 0.6) {
+            closest.classList.add('service-active');
+          }
+        }
+      });
+
+      document.getElementById('menu-toggle')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu')?.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      document.getElementById('menu-close')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu')?.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+
+      document.getElementById('mobile-menu')?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('mobile-menu')?.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    </script>
+  </body>
+</html>

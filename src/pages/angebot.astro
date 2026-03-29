@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavSection from '../sections/NavSection.astro';
+import ServicesDetail from '../sections/ServicesDetail.astro';
+import BrandLogos from '../sections/BrandLogos.astro';
+import CTASection from '../sections/CTASection.astro';
+import FooterSection from '../sections/FooterSection.astro';
+import config from '../config';
+---
+
+<Layout
+  title={`Angebot | ${config.business.name}`}
+  description={`Unsere Leistungen: Reparaturen aller Marken, Service & Diagnose, Reifenwechsel und mehr bei ${config.business.name} in ${config.contact.address.city}.`}
+>
+  <NavSection />
+  <main>
+    <ServicesDetail />
+    <BrandLogos />
+    <CTASection />
+  </main>
+  <FooterSection />
+</Layout>

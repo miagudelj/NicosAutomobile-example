@@ -1,0 +1,73 @@
+/* Services Widget Default Styles — respects --na-* CSS variables */
+.na-services {
+  font-family: var(--na-font-body, 'Inter', system-ui, sans-serif);
+  color: var(--na-text, #F5F0E8);
+}
+
+.na-services__title {
+  font-family: var(--na-font-heading, 'Oswald', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: var(--na-text, #F5F0E8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.na-services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.na-services__card {
+  background: var(--na-bg-card, #1A1A1A);
+  border: 1px solid var(--na-border, rgba(201, 168, 76, 0.08));
+  border-radius: 12px;
+  padding: 20px 24px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.na-services__card:hover {
+  border-color: var(--na-primary, #C9A84C);
+  transform: translateY(-4px);
+}
+
+.na-services__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.na-services__name {
+  font-family: var(--na-font-heading, 'Oswald', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--na-text, #F5F0E8);
+}
+
+.na-services__category {
+  color: var(--na-primary, #C9A84C);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  margin-left: 12px;
+  opacity: 0.7;
+}
+
+.na-services__desc {
+  font-size: 0.85rem;
+  color: var(--na-text-muted, #9A9688);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.na-services--empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--na-text-muted, #9A9688);
+}

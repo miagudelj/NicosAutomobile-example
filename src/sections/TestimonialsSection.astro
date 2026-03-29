@@ -1,0 +1,59 @@
+---
+import config from '../config';
+const { testimonials, sections } = config;
+const s = sections.testimonials;
+---
+
+<section class="py-24 md:py-32 bg-[var(--color-bg-soft)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8">
+
+    <!-- ── Section header ── -->
+    <div class="mb-20 reveal">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="section-line"></span>
+        <span class="section-subtitle">{s.subtitle}</span>
+      </div>
+      <h2 class="section-title font-heading text-3xl sm:text-5xl md:text-6xl font-bold uppercase leading-[0.92]">
+        Was unsere <span class="text-[var(--color-primary)]">Kunden</span> sagen
+      </h2>
+    </div>
+
+    <!-- ── Testimonial cards ── -->
+    <div class="grid md:grid-cols-3 gap-6 stagger-children">
+      {testimonials.map((t) => (
+        <div class="testimonial-card p-8 md:p-10 reveal">
+
+          <!-- Large decorative quote mark -->
+          <span class="testimonial-quote-mark">&ldquo;</span>
+
+          <!-- Stars -->
+          <div class="flex gap-1 mb-4">
+            {Array.from({ length: t.rating }).map(() => (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="text-[var(--color-primary)]">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote text -->
+          <p class="text-[var(--color-text)] text-base leading-relaxed mb-8 italic font-light">
+            {t.text}
+          </p>
+
+          <!-- Author -->
+          <div class="flex items-center gap-4 pt-6 border-t border-[var(--color-primary)]/10">
+            <div class="w-10 h-10 bg-[var(--color-bg-card-alt2)] flex items-center justify-center text-[var(--color-primary)] font-heading font-bold text-sm shrink-0">
+              {t.author.charAt(0)}
+            </div>
+            <div>
+              <div class="font-medium text-xs text-[var(--color-text)] uppercase tracking-[0.15em]">{t.author}</div>
+              <div class="text-xs text-[var(--color-text-muted)] mt-0.5">{t.detail}</div>
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

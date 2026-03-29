@@ -1,0 +1,81 @@
+---
+import config from '../config';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+
+const { brandLogos, sections } = config;
+const s = sections.brands;
+
+// Load SVG from public/logos/ and inject fill="currentColor"
+function loadSvg(slug: string): string {
+  try {
+    const raw = readFileSync(join(process.cwd(), `public/logos/${slug}.svg`), 'utf-8');
+    return raw
+      .replace(/<svg /, '<svg fill="currentColor" ')
+      .replace(/<title>[^<]*<\/title>/g, '');
+  } catch {
+    return '';
+  }
+}
+
+// Map site.config icon keys → Simple Icons slugs (downloaded to public/logos/)
+const slugMap: Record<string, string> = {
+  bmw:      'bmw',
+  audi:     'audi',
+  vw:       'volkswagen',
+  toyota:   'toyota',
+  ford:     'ford',
+  opel:     'opel',
+  skoda:    'skoda',
+  porsche:  'porsche',
+  fiat:     'fiat',
+};
+
+// Mercedes-Benz — precise three-pointed star in ring (not in Simple Icons)
+// Ring: outer r=11.5, inner r=10.0. Star arms taper from center to tips at r=9.2, width ±1.6
+const mercedesSvg = `<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" d="
+    M12 0.5 A11.5 11.5 0 0 1 12 23.5 A11.5 11.5 0 0 1 12 0.5Z
+    M12 2.0 A10.0 10.0 0 0 1 12 22.0 A10.0 10.0 0 0 1 12 2.0Z
+    M12 12 L10.4 2.8 L13.6 2.8Z
+    M12 12 L20.4 15.5 L19.0 18.0Z
+    M12 12 L3.6 15.5 L5.0 18.0Z
+  "/>
+</svg>`;
+
+// Pre-render SVG markup for each brand logo
+const brandSvgHtml: Record<string, string> = {};
+for (const brand of brandLogos) {
+  if (brand.icon === 'mercedes') {
+    brandSvgHtml[brand.icon] = mercedesSvg;
+  } else if (slugMap[brand.icon]) {
+    brandSvgHtml[brand.icon] = loadSvg(slugMap[brand.icon]);
+  }
+}
+
+// Duplicate for seamless infinite marquee
+const doubledLogos = [...brandLogos, ...brandLogos];
+---
+
+<section class="py-20 md:py-28 bg-[var(--color-bg)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 mb-10 reveal">
+    <div class="flex items-center gap-4 mb-4">
+      <span class="section-line"></span>
+      <span class="section-subtitle">{s.subtitle}</span>
+    </div>
+    <h2 class="section-title font-heading text-2xl sm:text-4xl md:text-5xl font-bold uppercase leading-[0.92]">
+      Wir reparieren <span class="text-[var(--color-primary)]">jedes Fahrzeug</span>
+    </h2>
+  </div>
+
+  <div class="marquee-container mt-6">
+    <div class="marquee-track">
+      {doubledLogos.map((brand) => (
+        <div class="brand-logo-item">
+          <Fragment set:html={brandSvgHtml[brand.icon] ?? `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`} />
+          <span>{brand.name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

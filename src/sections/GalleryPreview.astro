@@ -1,0 +1,111 @@
+---
+import config from '../config';
+const { gallery } = config;
+const items = (gallery ?? []).filter(img => !img.src.includes('logo')).slice(0, 5);
+---
+
+<section class="py-20 md:py-28 bg-[var(--color-bg-card)] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="mb-10 md:mb-14 reveal">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="section-line"></span>
+        <span class="section-subtitle">Einblicke</span>
+      </div>
+      <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold uppercase leading-[0.92]">
+        Unsere <span class="text-[var(--color-primary)]">Galerie</span>
+      </h2>
+    </div>
+
+    {items.length > 0 && (
+      <>
+        {/* ── Desktop: Playful asymmetric layout (md+) ── */}
+        <div class="hidden md:grid grid-cols-12 grid-rows-[260px_260px] gap-3 stagger-children">
+
+          {/* Big hero image — 7 cols, 2 rows */}
+          {items[0] && (
+            <div class="gallery-card group reveal col-span-7 row-span-2">
+              <img src={items[0].src} alt={items[0].alt} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{items[0].alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          )}
+
+          {/* Top right — 5 cols */}
+          {items[1] && (
+            <div class="gallery-card group reveal col-span-5">
+              <img src={items[1].src} alt={items[1].alt} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{items[1].alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          )}
+
+          {/* Bottom right — split into 2+3 */}
+          {items[2] && (
+            <div class="gallery-card group reveal col-span-2">
+              <img src={items[2].src} alt={items[2].alt} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{items[2].alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          )}
+          {items[3] && (
+            <div class="gallery-card group reveal col-span-3">
+              <img src={items[3].src} alt={items[3].alt} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{items[3].alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          )}
+        </div>
+
+        {/* ── Second row desktop: one wide image ── */}
+        {items[4] && (
+          <div class="hidden md:block mt-3 reveal">
+            <div class="gallery-card group" style="height: 200px;">
+              <img src={items[4].src} alt={items[4].alt} class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{items[4].alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          </div>
+        )}
+
+        {/* ── Mobile: alternating sizes (<md) ── */}
+        <div class="md:hidden grid grid-cols-2 gap-2 stagger-children">
+          {items.map((img, i) => (
+            <div class={`gallery-card group reveal ${i === 0 ? 'col-span-2' : ''}`}
+                 style={i === 0 ? 'aspect-ratio: 16/9;' : 'aspect-ratio: 1;'}>
+              <img src={img.src} alt={img.alt}
+                class={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${img.alt.includes('Team') ? 'object-top' : ''}`}
+                loading="lazy"/>
+              <div class="gallery-overlay"></div>
+              <div class="gallery-caption"><p>{img.alt}</p></div>
+              <div class="gallery-corner-tl"></div>
+              <div class="gallery-corner-br"></div>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+
+    <!-- Link to full gallery -->
+    <div class="mt-10 md:mt-14 text-center reveal">
+      <a href="/galerie" class="btn-outline inline-flex items-center gap-2">
+        Alle Bilder ansehen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>

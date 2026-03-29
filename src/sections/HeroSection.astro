@@ -1,0 +1,148 @@
+---
+import config from '../config';
+const { hero } = config;
+---
+
+<section class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+
+  <!-- ── Background image ── -->
+  <div class="absolute inset-0">
+    <img
+      src={hero.heroImage}
+      alt=""
+      class="w-full h-full object-cover object-[60%_center]"
+      loading="eager"
+      aria-hidden="true"
+    />
+    <!-- Gradient: strong on left for text, opens up right to show Porsche -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0D0D0D] via-[#0D0D0D]/85 to-[#0D0D0D]/10"></div>
+    <!-- Subtle top vignette -->
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#0D0D0D]/60 to-transparent"></div>
+    <!-- Bottom vignette -->
+    <div class="absolute bottom-0 left-0 right-0 h-56 bg-gradient-to-t from-[#0D0D0D] to-transparent"></div>
+  </div>
+
+  <!-- ── Decorative gold ring (Karzone-style accent) ── -->
+  <div class="absolute hidden md:block pointer-events-none"
+       style="right: 4%; top: 50%; transform: translateY(-50%);">
+    <!-- Outer ring -->
+    <div style="
+      width: clamp(360px, 42vw, 580px);
+      height: clamp(360px, 42vw, 580px);
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.18);
+      position: relative;
+    ">
+      <!-- Middle ring -->
+      <div style="
+        position: absolute; inset: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(201,168,76,0.08);
+      "></div>
+      <!-- Inner ring -->
+      <div style="
+        position: absolute; inset: 60px;
+        border-radius: 50%;
+        border: 1px solid rgba(201,168,76,0.04);
+      "></div>
+      <!-- Gold glow -->
+      <div style="
+        position: absolute; inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      "></div>
+    </div>
+  </div>
+
+  <!-- ── Corner bracket decorations ── -->
+  <div class="corner-tl hidden md:block" style="top: 5.5rem;"></div>
+  <div class="corner-br hidden md:block" style="bottom: 5.5rem;"></div>
+
+  <!-- ── Floating gold particles ── -->
+  <div class="gold-particle" style="top: 22%; left: 12%; animation-delay: 0s;"></div>
+  <div class="gold-particle" style="top: 45%; left: 6%;  animation-delay: 2.5s; width: 2px; height: 2px;"></div>
+  <div class="gold-particle" style="top: 68%; left: 18%; animation-delay: 5s;"></div>
+
+  <!-- ── Main content ── -->
+  <div class="relative z-10 flex-1 flex items-center">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 w-full" style="padding-top: clamp(6rem, 16vh, 10rem); padding-bottom: 2rem;">
+      <div class="max-w-2xl">
+
+        <!-- Subtitle row with line -->
+        <div class="hero-text-reveal flex items-center gap-4 mb-7">
+          <span class="section-line"></span>
+          <span class="section-subtitle">{hero.subtitle}</span>
+        </div>
+
+        <!-- Giant title -->
+        <h1
+          class="hero-text-reveal font-heading font-bold uppercase leading-[0.88] tracking-tight mb-8"
+          style="font-size: clamp(4rem, 11vw, 9.5rem);"
+        >
+          {hero.titleLine1}<br/>
+          <span class="text-[var(--color-primary)]">{hero.titleLine2}</span>
+        </h1>
+
+        <!-- Gold rule -->
+        <div class="hero-text-reveal h-px bg-gradient-to-r from-[var(--color-primary)] to-transparent w-32 sm:w-52 mb-8"></div>
+
+        <!-- Description -->
+        <p class="hero-text-reveal text-[var(--color-text-muted)] text-base md:text-lg mb-10 leading-relaxed max-w-md">
+          {hero.description}
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="hero-text-reveal flex flex-wrap gap-4">
+          <a href={hero.ctaPrimary.href} class="btn-primary">{hero.ctaPrimary.label}</a>
+          {hero.ctaSecondary && (
+            <a href={hero.ctaSecondary.href} class="btn-outline flex items-center gap-2">
+              <span class="phone-pulse">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              {hero.ctaSecondary.label}
+            </a>
+          )}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bottom stats bar ── -->
+  <div class="relative z-10 border-t border-[var(--color-primary)]/12 bg-[#0D0D0D]/85 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-5">
+      <div class="flex flex-wrap items-center gap-6 md:gap-0">
+
+        <div class="flex items-baseline gap-3 md:flex-1">
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-[var(--color-primary)] leading-none">20+</span>
+          <span class="text-[8px] sm:text-[9px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] sm:tracking-[0.25em] leading-tight">Jahre<br/>Erfahrung</span>
+        </div>
+
+        <div class="hidden md:block w-px h-8 bg-[var(--color-primary)]/18 mx-4"></div>
+
+        <div class="flex items-baseline gap-3 md:flex-1">
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-[var(--color-primary)] leading-none">Alle</span>
+          <span class="text-[8px] sm:text-[9px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] sm:tracking-[0.25em] leading-tight">Marken<br/>willkommen</span>
+        </div>
+
+        <div class="hidden md:block w-px h-8 bg-[var(--color-primary)]/18 mx-4"></div>
+
+        <div class="flex items-baseline gap-3 md:flex-1">
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-[var(--color-primary)] leading-none">2.</span>
+          <span class="text-[8px] sm:text-[9px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] sm:tracking-[0.25em] leading-tight">Generation<br/>Familienbetrieb</span>
+        </div>
+
+        <div class="hidden md:block w-px h-8 bg-[var(--color-primary)]/18 mx-4"></div>
+
+        <div class="flex items-baseline gap-3 md:flex-1">
+          <span class="font-heading text-2xl sm:text-3xl font-bold text-[var(--color-primary)] leading-none">2005</span>
+          <span class="text-[8px] sm:text-[9px] text-[var(--color-text-muted)] uppercase tracking-[0.2em] sm:tracking-[0.25em] leading-tight">Gegründet<br/>Richterswil</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>

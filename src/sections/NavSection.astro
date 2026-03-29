@@ -1,0 +1,95 @@
+---
+import config from '../config';
+const { nav, contact, business } = config;
+const currentPath = Astro.url.pathname;
+---
+
+<nav id="main-nav" class="nav-glass fixed top-0 left-0 right-0 z-50 transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center group">
+      <img src="/images/logo-nicos.png" alt={business.name} class="h-9 sm:h-10 w-auto object-contain brightness-[0.82] sepia-[0.3] saturate-[0.7] hue-rotate-[5deg]"/>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      {nav.links.map((link) => {
+        const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+        return (
+          <a href={link.href} class={`nav-link ${isActive ? 'active' : ''}`}>{link.label}</a>
+        );
+      })}
+      <a href={nav.cta.href} class="nav-call-btn flex items-center gap-2.5">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 11.91 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        {contact.phone}
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-toggle" class="md:hidden p-3 text-[var(--color-text-muted-light)]" aria-label="Menu öffnen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="3" y1="6"  x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+  </div>
+</nav>
+
+<!-- ── Mobile full-screen menu ── -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-[var(--color-bg)] flex flex-col items-center justify-center gap-10">
+
+  <button id="menu-close" class="absolute top-5 right-5 p-2 text-[var(--color-text-muted-light)]" aria-label="Menu schliessen">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="6" y1="6" x2="18" y2="18"/>
+      <line x1="18" y1="6" x2="6" y2="18"/>
+    </svg>
+  </button>
+
+  {nav.links.map((link) => (
+    <a href={link.href} class="font-heading text-2xl font-semibold uppercase tracking-[0.1em] text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors duration-200">
+      {link.label}
+    </a>
+  ))}
+
+  <a href={contact.phoneRaw ? `tel:${contact.phoneRaw}` : nav.cta.href} class="btn-primary mt-2">
+    Jetzt anrufen
+  </a>
+
+  <!-- Social links -->
+  {(contact.social?.instagram || contact.social?.facebook) && (
+    <div class="flex gap-4 mt-6">
+      {contact.social?.instagram && (
+        <a
+          href={contact.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="w-10 h-10 border border-[var(--color-primary)]/25 flex items-center justify-center text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all duration-300"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+      )}
+      {contact.social?.facebook && (
+        <a
+          href={contact.social.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          class="w-10 h-10 border border-[var(--color-primary)]/25 flex items-center justify-center text-[var(--color-text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all duration-300"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+      )}
+    </div>
+  )}
+
+</div>
